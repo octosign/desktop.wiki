@@ -1,7 +1,9 @@
+There are initial requirements for the software.
+
 ## UI
 
 Features:
- - Drop or pick single file
+ - ~~Drop or pick single file~~
  - Display signing options depending on the file format (auto choose if only one available)
  - Display current status of file
  - Add signature to file
@@ -11,15 +13,15 @@ Features:
  - Allow error reporting
 
 Technical requirements:
- - Working build on all 3 platforms from the CI
- - Brand identity and mockup
+ - ~~Working build on all 3 platforms from the CI~~
+ - ~~Brand identity and mockup~~
  - README.md
- - TDD
+ - ~~TDD~~
  - Code signing for all platforms
  - Production release
 
 Documentation:
- - Backend specification
+ - ~~Backend specification~~
  - How to create a backend
  - Testing methods
  - Architecture
@@ -27,7 +29,7 @@ Documentation:
  - Release process
 
 Nice to have:
- - Dynamically loaded decoupled backends
+ - ~~Dynamically loaded decoupled backends~~
  - Backend package signing
 
 ## eiDAS backend
@@ -38,30 +40,27 @@ Features:
  - Listing certificates and auto choosing certificate if there is only one
  - Timestamps
  - Validating (any number of) signatures on the document
- - Adding (any number of) more signatures to the document
+ - Adding (any number of) signatures to the document
  - Supporting all file formats
 
 Technical requirements:
- - Should use (Digital Signature Service)[https://github.com/esig/dss]
- - Has to be written in Java
+ - ~~Should use (Digital Signature Service)[https://github.com/esig/dss]~~
+ - ~~Has to be written in Java~~
 
 ## Signature image to PDF backend
 
-Maybe it's only nice to have?
-
 Features:
- - Works out of the box on any PDF without any certificates etc.
+ - ~~Works out of the box on any PDF without any certificates etc.~~
  - Allow placing on image preview of PDF.
- - Allow placing on all pages in the same spot or different for each.
+ - Allow placing on all pages or selected pages in the same spot.
 
 Technical requirements:
- - Written in Go or other new programming language other than Java and Node.js
+ - ~~Written in Go or other new programming language other than Java and Node.js~~
 
 ## Paper
 
 Topics not covered in the software:
  - Legal status
- - Mathematical foundations
  - Computer Science foundations
 
 Nice to have:
