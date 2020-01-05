@@ -38,13 +38,13 @@ Each backend is built and included in the application so that it can be run in a
 
 ## Communication protocol
 
-Backend is always called with operation as the first argument followed by an additional argument that differs between operations, e.g. `./backend operation` or `./backend operation file.pdf`. The backend SHOULD be stateless - that means it should not be influenced by any state it would save like info about what files it signed. Following operations MUST be implemented:
+Backend is always called with operation as the first argument followed by an additional argument that differs between operations, e.g. `./backend operation` or `./backend operation file.pdf`. The backend SHOULD be stateless - that means it should not be influenced by any state it would save like info about what files it signed. All communication is in UTF-8 encoded plaintext. Following operations MUST be implemented:
 
 * [**`meta`**](#operation-meta) - Called to get info from the backend about its availability, supported file types, and options it supports.
 * [**`sign`**](#operation-sign) - Called to sign the file with file path as an argument, e.g. `sign file.pdf`.
 * [**`verify`**](#operation-verify) - Called to verify the file signature with file path as an argument, e.g. `verify file.pdf`.
 
-The UI never sends anything over the STDIO unless it's asked to do so from the backend. That means the backend acts as a "master" and UI as a "slave". The UI ends the process if any unexpected situation arises and displays an error. The backend CAN, during any operation and at any moment:
+The UI never sends anything over the STDIO unless it's asked to do so from the backend. That means the backend acts as a "master" and UI as a "slave". The UI can end the process if any unexpected situation arises and displays an error. The backend CAN, during any operation and at any moment:
 
 * Write error to the STDERR that is immediately displayed.
 * [Prompt](#prompt) for additional information by writing to the STDOUT.
@@ -76,7 +76,7 @@ The UI responds to that by writing a response to the STDIN in the format:
 
 ```
 --PROMPT--
-type"Response is something."
+Response is something.
 --PROMPT--
 ```
 
@@ -87,9 +87,9 @@ Type can be one of the following:
 * `string` - Prompts for a password and response is an arbitrary string from the user.
 * `boolean` - Asks yes/no and response is a boolean "1" or "0".
 * `image` - Asks the user to draw or pick an image and the response is an absolute path.
-* `position` - Asks the user to position the image passed as an absolute path in the default value on the currently signed file. The response is a comma-separated - `,` - set of coordinates `x,y`, e.g. `150,450`, in pixels. Works only with PDFs and images.
+* `position` - Asks the user to position the image passed as an absolute path in the default value on the currently signed file. The response is a comma-separated - `,` - set of coordinates and width `x,y,width`, e.g. `150,450,80`, in pixels. Works only with PDFs.
 
-Only one prompt SHOULD be made at a time.
+Only one prompt can be made at a time.
 
 ### Get option
 
@@ -127,6 +127,8 @@ And the response is:
 --GETOPTION--
 ```
 
+Only one request can be made at a time.
+
 ### Result
 
 Some operations should end with the result being written to the STDOUT before the process exits. It should follow the following format:
@@ -143,11 +145,11 @@ Message in the agreed format
 
 **Expected [result](#result) on STDOUT**: The backend MUST provide at least its status - whether it can be used on the current computer - on the first line. Additional information about supported file types or configurable options is OPTIONAL, on new lines.
 
-Status MUST be "OK" if it can be used, any other string is used as an error message why it could not be used. This gives the backend a chance to check if it has all the necessary resources or if it supports the current platform so it's clear it's ready to sign or verify documents.
+Status MUST be "OK" if it can be used, any other string is used as an error message why it could not be used. This gives the backend a chance to check if it has all the necessary resources or if it supports the current platform, so it's clear it's ready to sign or verify documents.
 
-Supported file types are OPTIONAL and MUST be a comma-separated - `,` - list in the format `SUPPORTS:item,item` with each item being [MIME type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types). If not specified, it's assumed the backend supports all file types. Supported types SHOULD be provided regardless of the status. They help the UI narrow down which backend should be used.
+Supported file types are OPTIONAL and MUST be a space-separated - ` ` - list in the format `SUPPORTS:item item` with each item being [MIME type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types). If not specified, it's assumed the backend supports all file types. Supported types SHOULD be provided regardless of the status. They help the UI narrow down which backend should be used.
 
-Options are OPTIONAL and MUST be a comma-separated - `,` - list in the format `OPTIONS:item,item` with item in the format `keyPath"Private RSA key"("~/.ssh/id_rsa")`. Options MUST be provided regardless of the status. Option values that will be filled by the user are currently assumed to be strings. These options are available on the Settings screen of the application.
+Options are OPTIONAL and MUST be a space-separated - ` ` - list in the format `OPTIONS:item item` with item in the format `keyPath"Private RSA key"("~/.ssh/id_rsa")`. Options MUST be provided regardless of the status. Option values that will be filled by the user are currently assumed to be strings. These options are available on the Settings screen of the application.
 
 **Examples of communication**:
 
@@ -158,7 +160,7 @@ A. Example of [result](#result) written by the backend to the STDOUT that says t
 ```
 --RESULT--
 OK
-SUPPORTS:application/pdf,application/msword
+SUPPORTS:application/pdf application/msword
 OPTIONS:keyPath"Private RSA key"("~/.ssh/id_rsa")
 --RESULT--
 ```
