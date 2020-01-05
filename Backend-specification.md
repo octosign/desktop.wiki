@@ -82,7 +82,8 @@ Response is something.
 
 Type can be one of the following:
 
-* `path` - Displays file picker and response is an absolute path.
+* `save` - Displays file picker and response is an absolute path.
+* `open` - Displays file picker and response is an absolute path.
 * `text` - Prompts for a text and response is an arbitrary string from the user.
 * `string` - Prompts for a password and response is an arbitrary string from the user.
 * `boolean` - Asks yes/no and response is a boolean "1" or "0".
