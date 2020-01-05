@@ -34,7 +34,7 @@ The config file can define the following properties.
 
 ## Building
 
-Each backend is built and included in the application so that it can be run in a predictable environment. The command `build` defined in the configuration should build and copy executable to the directory `./dist` which is the _only_ directory that is bundled with the app. Command defined as `exec` in the configuration is relative to this directory.
+Each backend is built and included in the application so that it can be run in a predictable environment. The command `build` defined in the configuration should build and copy executable and [`backend.yml`](#config-file) to the directory `./dist` which is the _only_ directory that is bundled with the app. Command defined as `exec` in the configuration is relative to this directory.
 
 ## Communication protocol
 
