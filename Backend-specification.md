@@ -1,10 +1,10 @@
 Octosign can use different signing backends that are dynamically loaded. The backend can be written in any language and with any directory structure and architecture. There are only three requirements:
 
-* File `backend.yml` in the root directory with information about the backend.
-* Use of plaintext communication protocol using the standard streams - standard input, standard output, and standard error.
-* Mandatory end-to-end tests.
+* [Config file](#config-file) `backend.yml` in the root directory with information about the backend.
+* Use of plaintext communication [protocol](#communication-protocol) using the standard streams - standard input (STDIN), standard output (STDOUT), and standard error (STDERR).
+* Mandatory [end-to-end tests](#end-to-end-tests).
 
-## Backend information file `backend.yml`
+## Config file
 
 Each backend provides a necessary amount of information for the application, like the name, description, or the executable that should be called. Here is an example of `backend.yml`:
 
@@ -25,11 +25,11 @@ The config file can define the following properties.
 | ----------- | -------------------------------------------------------------------------- | ------------------ |
 | name        |                                                                            | :black_circle:     |
 | description |                                                                            |                    |
-| repository  | Optional link to the backend repository                                    |                    |
+| repository  | Optional link to the backend repository.                                   |                    |
 | version     | SemVer compatible version number.                                          |                    |
 | author      |                                                                            |                    |
 | license     |                                                                            |                    |
-| exec        | Command that is executed when calling backend to perform an operation.     | :black_circle:     |
+| exec        | Command that is executed when calling backend to perform some operation.   | :black_circle:     |
 | build       | Command that is executed to build the backend before bundling it.          | :black_circle:     |
 
 ## Building
@@ -38,25 +38,110 @@ Each backend is built and included in the application so that it can be run in a
 
 ## Communication protocol
 
-Backend is always called with operation as the first argument followed by additional arguments that differ between operations, e.g. `./backend meta` or `./backend sign file.pdf`. The backend SHOULD be stateless. Following operations MUST be implemented:
+Backend is always called with operation as the first argument followed by an additional argument that differs between operations, e.g. `./backend operation` or `./backend operation file.pdf`. The backend SHOULD be stateless - that means it should not be influenced by any state it would save like info about what files it signed. Following operations MUST be implemented:
 
-* **`meta`** - Called to get info from the backend about its availability, supported file types, and options it supports.
-* **`sign`** - Called to sign the file with file path as an argument, e.g. `sign file.pdf`.
-* **`verify`** - Called to verify the file signature with file path as an argument, e.g. `verify file.pdf`.
+* [**`meta`**](#operation-meta) - Called to get info from the backend about its availability, supported file types, and options it supports.
+* [**`sign`**](#operation-sign) - Called to sign the file with file path as an argument, e.g. `sign file.pdf`.
+* [**`verify`**](#operation-verify) - Called to verify the file signature with file path as an argument, e.g. `verify file.pdf`.
 
-The UI never sends anything over the STDIO unless it's asked to do so from the backend. The backend CAN, during any operation and at any moment:
+The UI never sends anything over the STDIO unless it's asked to do so from the backend. That means the backend acts as a "master" and UI as a "slave". The UI ends the process if any unexpected situation arises and displays an error. The backend CAN, during any operation and at any moment:
 
-* Write error/warning to the STDERR that is immediately displayed.
-* Prompt for additional information by writing to the STDOUT.
-* Get the current value of any option by writing to the STDOUT.
+* Write error to the STDERR that is immediately displayed.
+* [Prompt](#prompt) for additional information by writing to the STDOUT.
+* Get the current value of any [option](#get-option) by writing to the STDOUT.
 
-Ending the process with the exit code 0 signals success. Some operations expect the result on the STDOUT before the process exits. If code other than 0 is used, the backend should always send an error message to the STDERR.
+Ending the process with the exit code 0 signals success. Some operations expect a [result](#result) on the STDOUT before the process exits. If code other than 0 is used, the backend should always send an error message to the STDERR.
+
+Messages exchanged via the STDIN and STDOUT ([PROMPT](#prompt), [GETOPTION](#get-option), [RESULT](#result)) can be sometimes polluted by different libraries used on either part so they're distinguished from the rest by following the following format:
+
+```
+---TYPE---
+any information exchanged in the appropriate format
+---TYPE---
+```
+
+Such messages should be written in one chunk and flushed. Communication on the STDERR is accepted and displayed as-is.
+
+### Prompt
+
+The backend can ask for additional info by writing to the STDOUT message in the format:
+
+```
+--PROMPT--
+type"Can you please something?"("Default answer is.")
+--PROMPT--
+```
+
+The UI responds to that by writing a response to the STDIN in the format:
+
+```
+--PROMPT--
+type"Response is something."
+--PROMPT--
+```
+
+Type can be one of the following:
+
+* `path` - Displays file picker and response is an absolute path.
+* `text` - Prompts for a text and response is an arbitrary string from the user.
+* `string` - Prompts for a password and response is an arbitrary string from the user.
+* `boolean` - Asks yes/no and response is a boolean "1" or "0".
+* `image` - Asks the user to draw or pick an image and the response is an absolute path.
+* `position` - Asks the user to position the image passed as an absolute path in the default value on the currently signed file. The response is a comma-separated - `,` - set of coordinates `x,y`, e.g. `150,450`, in pixels. Works only with PDFs and images.
+
+Only one prompt SHOULD be made at a time.
+
+### Get option
+
+The backend can ask for the current option value (modifiable on the Settings screen) by writing to the STDOUT message in the format:
+
+```
+--GETOPTION--
+id
+--GETOPTION--
+```
+
+The UI will respond by writing to the STDIN message like:
+
+```
+--GETOPTION--
+response
+--GETOPTION--
+```
+
+Where `id` is from the list of options specified in the [result](#result) of [meta operation](#operation-meta).
+
+For example, the request is:
+
+```
+--GETOPTION--
+keyPath
+--GETOPTION--
+```
+
+And the response is:
+
+```
+--GETOPTION--
+/home/user/.ssh/id_rsa
+--GETOPTION--
+```
+
+### Result
+
+Some operations should end with the result being written to the STDOUT before the process exits. It should follow the following format:
+
+```
+--RESULT--
+Message in the agreed format
+--RESULT--
+```
 
 ### Operation `meta`
 
 **Argument**: none
 
-**Expected result on STDOUT**: The backend MUST provide at least its status - whether it can be used on the current computer - on the first line. Additional information about supported file types or configurable options is OPTIONAL, on new lines.
+**Expected [result](#result) on STDOUT**: The backend MUST provide at least its status - whether it can be used on the current computer - on the first line. Additional information about supported file types or configurable options is OPTIONAL, on new lines.
 
 Status MUST be "OK" if it can be used, any other string is used as an error message why it could not be used. This gives the backend a chance to check if it has all the necessary resources or if it supports the current platform so it's clear it's ready to sign or verify documents.
 
@@ -68,7 +153,7 @@ Options are OPTIONAL and MUST be a comma-separated - `,` - list in the format `O
 
 The backend is called by executing `./backend meta`.
 
-A. Example of result written by the backend to the STDOUT that says the backend can be used, it supports PDFs and Microsoft Word documents and can be configured using one option retrievable as `keyPath` that is labeled "Private RSA key" on the Settings screen with default (autodetected) value "~/.ssh/id_rsa":
+A. Example of [result](#result) written by the backend to the STDOUT that says the backend can be used, it supports PDFs and Microsoft Word documents and can be configured using one option retrievable as `keyPath` that is labeled "Private RSA key" on the Settings screen with default (autodetected) value "~/.ssh/id_rsa":
 
 ```
 --RESULT--
@@ -80,7 +165,7 @@ OPTIONS:keyPath"Private RSA key"("~/.ssh/id_rsa")
 
 The backend exits with status code 0.
 
-B. Example of result written by the backend to the STDOUT that says the backend can't be used, that it supports all file types, and doesn't support any options:
+B. Example of [result](#result) written by the backend to the STDOUT that says the backend can't be used, that it supports all file types, and doesn't support any options:
 
 ```
 --RESULT--
@@ -94,7 +179,7 @@ The backend exits with status code 0.
 
 **Argument**: absolute path to the file
 
-**Expected result on STDOUT**: none
+**Expected [result](#result) on the STDOUT**: none
 
 **Examples of communication**:
 
@@ -108,7 +193,7 @@ path"Output file"("/home/user/file.pdf")
 --PROMPT--
 ```
 
-And received the answer on STDIN:
+And received the answer on the STDIN:
 
 ```
 --PROMPT--
@@ -130,27 +215,31 @@ The backend exits with status code 1.
 
 **Argument**: absolute path to the file
 
-**Expected result on STDOUT**: The first line MUST contain a string "SIGNED", "UNSIGNED", or "UNKNOWN" followed by an OPTIONAL description or additional info spanning from one to many following lines.
+**Expected [result](#result) on the STDOUT**: The first line MUST contain a string "SIGNED", "UNSIGNED", or "UNKNOWN" followed by an OPTIONAL description or additional info spanning from one to many following lines.
 
 **Examples of communication**:
 
 The backend is called by executing `./backend verify /home/user/file.pdf`.
 
-A. Example of a situation where the backend can't verify whether the file is already signed or not without giving explanation by writing to the STDOUT:
+A. Example of a situation where the backend can't verify whether the file is already signed or not without giving explanation by writing to the STDOUT [result](#result):
 
 ```
+--RESULT--
 UNKNOWN
+--RESULT--
 ```
 
 The backend exits with status code 0.
 
-B. Example of a situation where the backend is able to verify the signature and provides detailed info by writing to the STDOUT:
+B. Example of a situation where the backend is able to verify the signature and provides detailed info by writing to the STDOUT [result](#result):
 
 ```
+--RESULT--
 SIGNED
 Signed by: John Doe
 Date and time: 01/01/1970 12:00 PM
 Verified by the third party: Acme Inc.
+--RESULT--
 ```
 
 The backend exits with status code 0.
