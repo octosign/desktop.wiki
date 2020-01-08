@@ -87,7 +87,7 @@ Type can be one of the following:
 * `text` - Prompts for a text and response is an arbitrary string from the user.
 * `password` - Prompts for a password and response is an arbitrary string from the user.
 * `image` - Asks the user to draw or pick an image and the response is an absolute path.
-* `position` - Asks the user to position the image passed as an absolute path in the default value on the currently signed file. The response is a comma-separated - `,` - set of coordinates and width `x,y,width`, e.g. `150,450,80`, in pixels. Works only with PDFs.
+* `position` - Asks the user to position the image passed as an absolute path in the default value on the currently signed file. The response is a comma-separated - `,` - set of coordinates in pixels, width in pixels, and page number: `x,y,width,page`, e.g. `150,450,80,1`, . Currently works only with PDFs.
 
 Only one prompt can be made at a time.
 
