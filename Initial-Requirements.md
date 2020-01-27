@@ -6,8 +6,8 @@ Features:
  - ~~Drop or pick single file~~
  - Display signing options depending on the file format (auto choose if only one available)
  - Display current status of file
- - Add signature to file
-   - Signature preview / placement
+ - ~~Add signature to file~~
+   - ~~Signature preview / placement~~
    - Choosing from list of options
  - Auto updates
  - Allow error reporting
@@ -38,9 +38,9 @@ Features:
  - Working out of the box with any PKCS#11 store like eID app (SK application for ID cards)
  - Auto detecting PKCS#11 and allowing to choose only if there is more than one
  - Listing certificates and auto choosing certificate if there is only one
- - Timestamps
+ - Qualified Timestamps
  - Validating (any number of) signatures on the document
- - Adding (any number of) signatures to the document
+ - ~~Adding (any number of) signatures to the document~~
  - Supporting all file formats
 
 Technical requirements:
@@ -51,8 +51,8 @@ Technical requirements:
 
 Features:
  - ~~Works out of the box on any PDF without any certificates etc.~~
- - Allow placing on image preview of PDF.
- - Allow placing on all pages or selected pages in the same spot.
+ - ~~Allow placing on image preview of PDF.~~
+ - ~~Allow placing on the selected page.~~
 
 Technical requirements:
  - ~~Written in Go or other new programming language other than Java and Node.js~~
@@ -60,7 +60,7 @@ Technical requirements:
 ## Paper
 
 Topics not covered in the software:
- - Legal status
+ - ~~Legal status~~
  - Computer Science foundations
 
 Nice to have:
