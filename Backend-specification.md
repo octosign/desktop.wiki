@@ -44,7 +44,7 @@ Backend is always called with operation as the first argument followed by an add
 * [**`sign`**](#operation-sign) - Called to sign the file with file path as an argument, e.g. `sign file.pdf`.
 * [**`verify`**](#operation-verify) - Called to verify the file signature with file path as an argument, e.g. `verify file.pdf`.
 
-The UI never sends anything over the STDIO unless it's asked to do so from the backend. That means the backend acts as a "master" and UI as a "slave". The UI can end the process if any unexpected situation arises and displays an error. The backend CAN, during any operation and at any moment:
+The UI never sends anything over the STDIO unless it's asked to do so from the backend. That means the backend acts as a "master" and UI as a "slave". The UI can end the process if any unexpected situation arises and displays an error. The backend CAN, during operations [`sign`](#operation-sign) and [`verify`](#operation-verify) and at any moment:
 
 * Write error to the STDERR that is immediately displayed.
 * [Prompt](#prompt) for additional information by writing to the STDOUT.
