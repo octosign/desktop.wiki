@@ -1,8 +1,7 @@
-Octosign can use different signing backends that are dynamically loaded. The backend can be written in any language and with any directory structure and architecture. There are only three requirements:
+Octosign can use different signing backends that are dynamically loaded. The backend can be written in any language and with any directory structure and architecture. There are only two requirements:
 
 * [Config file](#config-file) `backend.yml` in the root directory with information about the backend.
 * Use of plaintext communication [protocol](#communication-protocol) using the standard streams - standard input (STDIN), standard output (STDOUT), and standard error (STDERR).
-* Mandatory [end-to-end tests](#end-to-end-tests).
 
 ## Config file
 
@@ -245,9 +244,3 @@ Verified by the third party: Acme Inc.
 ```
 
 The backend exits with status code 0.
-
-## End-to-end tests
-
-Each backend needs to define a basic set of e2e tests for all of the operations. These tests are run after the backend is built and before it is bundled with the application to verify it is working correctly.
-
-TBD
