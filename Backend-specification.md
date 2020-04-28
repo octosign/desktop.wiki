@@ -244,3 +244,7 @@ Verified by the third party: Acme Inc.
 ```
 
 The backend exits with status code 0.
+
+## Translations
+
+Backends can provide an optional file with translations that will be used for extraction (`npm run extraction:translations`). This file has to be placed next to the `backend.yml`, named `translations.po`, and in [gettext format](https://www.gnu.org/software/gettext/manual/html_node/PO-Files.html) with empty translations. It doesn't have to be copied during the building.
