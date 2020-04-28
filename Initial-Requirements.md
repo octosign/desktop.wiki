@@ -4,11 +4,11 @@ There are initial requirements for the software.
 
 Features:
  - ~~Drop or pick single file~~
- - Display signing options depending on the file format (auto choose if only one available)
+ - ~~Display signing options depending on the file format (auto choose if only one available)~~
  - Display current status of file
  - ~~Add signature to file~~
    - ~~Signature preview / placement~~
-   - Choosing from list of options
+   - ~~Choosing from list of options~~
  - Auto updates
  - Allow error reporting
 
@@ -35,9 +35,9 @@ Nice to have:
 ## eiDAS backend
 
 Features:
- - Working out of the box with any PKCS#11 store like eID app (SK application for ID cards)
- - Auto detecting PKCS#11 and allowing to choose only if there is more than one
- - Listing certificates and auto choosing certificate if there is only one
+ - ~~Working out of the box with any PKCS#11 store like eID app (SK application for ID cards)~~
+ - ~~Auto detecting PKCS#11~~
+ - ~~Listing certificates and auto choosing certificate if there is only one~~
  - Qualified Timestamps
  - Validating (any number of) signatures on the document
  - ~~Adding (any number of) signatures to the document~~
@@ -61,7 +61,7 @@ Technical requirements:
 
 Topics not covered in the software:
  - ~~Legal status~~
- - Computer Science foundations
+ - ~~Computer Science foundations~~
 
 Nice to have:
  - Sustainability (economic)
