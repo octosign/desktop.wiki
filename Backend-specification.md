@@ -180,7 +180,7 @@ The backend exits with status code 0.
 
 **Argument**: absolute path to the file
 
-**Expected [result](#result) on the STDOUT**: none
+**Expected [result](#result) on the STDOUT**: OPTIONAL absolute path to the output file.
 
 **Examples of communication**:
 
@@ -216,7 +216,7 @@ The backend exits with status code 1.
 
 **Argument**: absolute path to the file
 
-**Expected [result](#result) on the STDOUT**: The first line MUST contain a string "SIGNED", "UNSIGNED", or "UNKNOWN" followed by an OPTIONAL description or additional info spanning from one to many following lines.
+**Expected [result](#result) on the STDOUT**: The first line MUST contain a string "SIGNED", "UNSIGNED", or "UNKNOWN" followed by an OPTIONAL description or additional info spanning from one to many following lines. Additional info supports basic markdown without support for HTML tags.
 
 **Examples of communication**:
 
@@ -237,9 +237,9 @@ B. Example of a situation where the backend is able to verify the signature and 
 ```
 --RESULT--
 SIGNED
-Signed by: John Doe
-Date and time: 01/01/1970 12:00 PM
-Verified by the third party: Acme Inc.
+**Signed by**: John Doe
+**Date and time**: 01/01/1970 12:00 PM
+Verified by the third party: **Acme Inc.**
 --RESULT--
 ```
 
@@ -247,4 +247,4 @@ The backend exits with status code 0.
 
 ## Translations
 
-Backends can provide an optional file with translations that will be used for extraction (`npm run extraction:translations`). This file has to be placed next to the `backend.yml`, named `translations.po`, and in [gettext format](https://www.gnu.org/software/gettext/manual/html_node/PO-Files.html) with empty translations. It doesn't have to be copied during the building.
+Backends can provide an optional file with translations that will be used for extraction (`npm run extraction:translations`). This file has to be placed next to the `backend.yml`, named `translations.po`, and in [gettext format](https://www.gnu.org/software/gettext/manual/html_node/PO-Files.html) with empty translations. It doesn't have to be copied during the building. Details of the operation `verify` can also mark strings for translation - using `t{Translate this}` means "Translate this" will be used for translation.
