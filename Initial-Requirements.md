@@ -5,7 +5,7 @@ There are initial requirements for the software.
 Features:
  - ~~Drop or pick single file~~
  - ~~Display signing options depending on the file format (auto choose if only one available)~~
- - Display current status of file
+ - ~~Display current status of file~~
  - ~~Add signature to file~~
    - ~~Signature preview / placement~~
    - ~~Choosing from list of options~~
@@ -39,9 +39,9 @@ Features:
  - ~~Auto detecting PKCS#11~~
  - ~~Listing certificates and auto choosing certificate if there is only one~~
  - Qualified Timestamps
- - Validating (any number of) signatures on the document
+ - ~~Validating (any number of) signatures on the document~~
  - ~~Adding (any number of) signatures to the document~~
- - Supporting all file formats
+ - ~~Supporting all file formats~~
 
 Technical requirements:
  - ~~Should use (Digital Signature Service)[https://github.com/esig/dss]~~
