@@ -1,4 +1,4 @@
-There are initial requirements for the software.
+These are the initial requirements for the software.
 
 ## UI
 
@@ -9,28 +9,28 @@ Features:
  - ~~Add signature to file~~
    - ~~Signature preview / placement~~
    - ~~Choosing from list of options~~
- - Auto updates
- - Allow error reporting
+ - Auto updates #47
+ - Allow error reporting #19
 
 Technical requirements:
  - ~~Working build on all 3 platforms from the CI~~
  - ~~Brand identity and mockup~~
- - README.md
+ - ~~README.md~~
  - ~~TDD~~
- - Code signing for all platforms
- - Production release
+ - ~~Code signing for all platforms~~
+ - ~~Production release~~
 
 Documentation:
  - ~~Backend specification~~
- - How to create a backend
- - Testing methods
- - Architecture
- - Development process
- - Release process
+ - How to create a backend #20
+ - Testing methods #13
+ - Architecture #13
+ - Development process #21
+ - ~~Release process~~
 
 Nice to have:
  - ~~Dynamically loaded decoupled backends~~
- - Backend package signing
+ - Backend package signing/backends downloaded separately #48
 
 ## eiDAS backend
 
@@ -38,7 +38,7 @@ Features:
  - ~~Working out of the box with any PKCS#11 store like eID app (SK application for ID cards)~~
  - ~~Auto detecting PKCS#11~~
  - ~~Listing certificates and auto choosing certificate if there is only one~~
- - Qualified Timestamps
+ - Qualified Timestamps #6
  - ~~Validating (any number of) signatures on the document~~
  - ~~Adding (any number of) signatures to the document~~
  - ~~Supporting all file formats~~
@@ -64,4 +64,4 @@ Topics not covered in the software:
  - ~~Computer Science foundations~~
 
 Nice to have:
- - Sustainability (economic)
+ - ~~Sustainability (economic)~~
